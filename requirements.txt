@@ -1,4 +1,6 @@
 streamlit
+fastapi
+uvicorn
 pandas
 scikit-learn==1.6.1
 xgboost==3.3.0
