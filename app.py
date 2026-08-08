@@ -1,6 +1,6 @@
 """
 Cart Intent — Storefront Prototype
-MLOps Project | Michael Cui | EN.635.603.82
+MLOps Term Project | Michael Cui | EN.635.603.82
 
 This app loads the trained model directly. The REST API (api.py) is a separate
 service that exposes the same model programmatically.
@@ -10,7 +10,7 @@ import streamlit as st
 import pandas as pd
 import joblib
 
-st.set_page_config(page_title="NorthPeak Outfitters", page_icon="🧥", layout="wide")
+st.set_page_config(page_title="ApexAuto Tires", page_icon="🛞", layout="wide")
 THRESHOLD = 0.50
 
 
@@ -34,11 +34,12 @@ ORDER = ["About to leave", "Hesitating", "Browsing", "Engaged", "Ready to buy"]
 
 st.markdown("""
 <style>
-.product-box { background:#f6f7f9; border:1px solid #e4e7ec; border-radius:16px;
-    padding:48px; text-align:center; font-size:120px; line-height:1; }
+.product-box { background:#0f172a; border:1px solid #1e293b; border-radius:16px;
+    padding:44px; text-align:center; font-size:120px; line-height:1; }
 .price { font-size:34px; font-weight:700; color:#101828; }
 .strike { color:#98a2b3; text-decoration:line-through; font-size:22px; font-weight:500; }
 .brand { letter-spacing:3px; color:#667085; font-size:13px; font-weight:600; }
+.spec { color:#475467; font-size:14px; }
 .intervene { background:linear-gradient(90deg,#fff4e6,#ffe8cc); border:1px solid #ffa94d;
     border-radius:14px; padding:20px 24px; margin-top:8px; }
 .intervene h3 { margin:0 0 4px 0; color:#b54708; }
@@ -56,28 +57,31 @@ session = PERSONAS[level]
 prob = float(model.predict_proba(pd.DataFrame([session]))[0, 1])
 at_risk = prob < THRESHOLD
 
-st.markdown("<span class='brand'>NORTHPEAK OUTFITTERS</span>", unsafe_allow_html=True)
-st.title("Summit 3-in-1 Waterproof Jacket")
+st.markdown("<span class='brand'>APEXAUTO TIRE CO.</span>", unsafe_allow_html=True)
+st.title("Michelin Defender T+H — 225/65R17")
 
 left, right = st.columns([1, 1], gap="large")
 with left:
-    st.markdown("<div class='product-box'>🧥</div>", unsafe_allow_html=True)
+    st.markdown("<div class='product-box'>🛞</div>", unsafe_allow_html=True)
 with right:
-    st.write("⭐⭐⭐⭐☆  (412 reviews)")
+    st.write("⭐⭐⭐⭐⭐  (1,204 reviews)")
     if at_risk:
-        st.markdown("<span class='strike'>$189.00</span> &nbsp; "
-                    "<span class='price'>$160.65</span>", unsafe_allow_html=True)
+        st.markdown("<span class='strike'>$196.00</span> &nbsp; "
+                    "<span class='price'>$166.60</span> <span class='spec'>/ tire</span>",
+                    unsafe_allow_html=True)
     else:
-        st.markdown("<span class='price'>$189.00</span>", unsafe_allow_html=True)
-    st.write("Three-layer waterproof shell with a zip-out insulated liner. "
-             "Ships free over $150.")
-    st.button("Add to cart", type="primary", use_container_width=True)
-    st.button("Buy now", use_container_width=True)
+        st.markdown("<span class='price'>$196.00</span> <span class='spec'>/ tire</span>",
+                    unsafe_allow_html=True)
+    st.markdown("<p class='spec'>80,000-mile treadwear warranty · All-season · "
+                "Free installation at 1,200+ locations</p>", unsafe_allow_html=True)
+    st.button("Add 4 to cart", type="primary", use_container_width=True)
+    st.button("Book installation", use_container_width=True)
     if at_risk:
         st.markdown(
-            "<div class='intervene'><h3>⏳ Wait — here's 15% off</h3>"
-            "<p>Complete your order in the next 10 minutes and we'll take 15% off "
-            "automatically. Use code <b>STAY15</b>.</p></div>", unsafe_allow_html=True)
+            "<div class='intervene'><h3>⏳ Wait — save $30 per tire</h3>"
+            "<p>Order your set of 4 in the next 10 minutes and we'll take 15% off "
+            "plus free installation. Use code <b>ROLL15</b>.</p></div>",
+            unsafe_allow_html=True)
 
 with st.expander("🔎 Behind the scenes: what the model sees"):
     c1, c2 = st.columns(2)
@@ -87,5 +91,5 @@ with st.expander("🔎 Behind the scenes: what the model sees"):
     st.caption(
         f"When the predicted purchase probability falls below the {THRESHOLD:.0%} "
         f"threshold, the store treats the session as at-risk and surfaces the "
-        f"discount above. The model is a trained XGBoost pipeline; this page loads "
+        f"offer above. The model is a trained XGBoost pipeline; this page loads "
         f"it directly, while the REST API serves the same model to other systems.")
